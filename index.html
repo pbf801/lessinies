@@ -4,63 +4,213 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Restaurante Les Sinies</title>
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            text-align: center;
+        * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            background: #f8f8f8;
-            color: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
         }
+
         #logo {
             width: 250px;
-            margin-bottom: 40px;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+            animation: float 6s ease-in-out infinite;
         }
-        #language-selection, #content {
-            background: #fff;
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(255,255,255,0.5) inset;
+            width: 100%;
             max-width: 500px;
-            width: 90%;
+            text-align: center;
         }
-        button {
-            margin: 15px;
-            padding: 12px 25px;
-            font-size: 18px;
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 span {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 20px 25px;
+            margin-bottom: 16px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 18px;
             cursor: pointer;
-            border: none;
-            border-radius: 10px;
-            transition: background 0.3s ease;
-        }
-        button:hover {
-            background: #555;
-            color: white;
-        }
-        #menu-link {
-            display: inline-block;
-            margin: 20px 0;
-            font-size: 22px;
             text-decoration: none;
-            color: white;
-            background: #333;
-            padding: 15px 30px;
-            border-radius: 12px;
-            transition: background 0.3s ease, transform 0.2s ease;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            gap: 12px;
+            opacity: 0;
+            transform: translateY(20px);
         }
-        #menu-link:hover {
-            background: black;
-            transform: scale(1.05);
+
+        .btn i:not(.fa-star) {
+            font-size: 1.6rem;
         }
-        .icon {
-            margin-right: 8px;
+
+        .btn:active { transform: scale(0.96) !important; }
+
+        /* 1. Botón Carta */
+        .btn-carta {
+            background: #111111;
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(17, 17, 17, 0.25);
+        }
+        .btn-carta:hover {
+            box-shadow: 0 15px 25px rgba(17, 17, 17, 0.4);
+            transform: translateY(-3px);
+        }
+
+        /* 2. Botón Review */
+        .btn-review {
+            background: #ffffff;
+            color: #202124;
+            border: 2px solid #e8eaed;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            flex-direction: column;
+            gap: 8px;
+            padding: 16px 20px;
+        }
+        .btn-review:hover {
+            border-color: #d2e3fc;
+            box-shadow: 0 12px 20px rgba(66, 133, 244, 0.15);
+            transform: translateY(-3px);
+        }
+        
+        .review-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .review-top i { color: #4285F4; }
+        
+        .stars {
+            display: flex;
+            gap: 4px;
+            color: #FBBC05;
+            font-size: 1.2rem;
+            filter: drop-shadow(0 2px 4px rgba(251, 188, 5, 0.3));
+        }
+
+        .btn-review::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg);
+            animation: shimmer 4s infinite;
+        }
+        @keyframes shimmer {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* 3. Botón Llamar */
+        .btn-call {
+            background: #2d3436;
+            color: #ffffff;
+        }
+        .btn-call:hover { background: #1e2426; transform: translateY(-3px); }
+
+        /* 4. Botón WhatsApp (Próximamente) */
+        .btn-whatsapp {
+            background: #25D366;
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
+            opacity: 0.88;
+        }
+        .btn-whatsapp:hover { opacity: 1; transform: translateY(-3px); }
+
+        .badge-soon {
+            background: rgba(0, 0, 0, 0.25);
+            font-size: 0.65rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Botones de Idioma */
+        .btn-lang {
+            background: #ffffff;
+            color: #333;
+            border: 2px solid #eaeaea;
+            font-size: 1.2rem;
+            text-transform: none;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .btn-lang:hover { border-color: #ccc; }
+        .btn-lang span { font-size: 1.8rem; }
+
+        /* Animación en Cascada */
+        .animate-pop {
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        
+        #menu-link { animation-delay: 0.1s; }
+        #btn-review { animation-delay: 0.2s; }
+        #btn-call { animation-delay: 0.3s; }
+        #btn-wa { animation-delay: 0.4s; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease forwards;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(0.95); visibility: hidden; }
         }
     </style>
 </head>
@@ -68,45 +218,99 @@
 
     <img id="logo" src="https://lessinies.tucartadigital.com/assets/restaurantes/lessinies/logo.png?v=2026-01-30.1.1.387" alt="Les Sinies Logo">
 
-    <div id="language-selection">
-        <h2>Selecciona tu idioma / Selecciona el teu idioma</h2>
-        <button onclick="setLanguage('es')">🇪🇸 Castellano</button>
-        <button onclick="setLanguage('ca')">💛 Català</button>
-    </div>
-
-    <div id="content" style="display:none;">
-        <h2 id="welcome-message"></h2>
-        <a id="menu-link" href="#" target="_blank">
-            <i class="fas fa-utensils icon"></i>
-            <span id="menu-text"></span>
-        </a>
-        <br><br>
-        <button id="review-button" onclick="openReview()">
-            <i class="fas fa-star icon"></i>
-            <span id="review-text"></span>
+    <!-- Vista: Selección de Idioma -->
+    <div id="language-selection" class="card">
+        <h2>Selecciona tu idioma <span>Selecciona el teu idioma</span></h2>
+        
+        <button class="btn btn-lang" onclick="setLanguage('es')">
+            <span>🇪🇸</span> Castellano
+        </button>
+        <button class="btn btn-lang" onclick="setLanguage('ca')">
+            <span>💛</span> Català
         </button>
     </div>
 
+    <!-- Vista: Contenido Principal -->
+    <div id="content" class="card" style="display:none;">
+        <h2 id="welcome-message"></h2>
+        
+        <!-- 1. Carta -->
+        <a id="menu-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-carta">
+            <i class="fa-solid fa-book-open"></i>
+            <span id="menu-text"></span>
+        </a>
+        
+        <!-- 2. Review (Enlace directo nativo para evitar bloqueo de Google) -->
+        <a id="btn-review" href="https://maps.app.goo.gl/A6wr6CtLNyZtbNif8" target="_blank" rel="noopener noreferrer" class="btn btn-review">
+            <div class="review-top">
+                <i class="fa-brands fa-google"></i>
+                <span id="review-text"></span>
+            </div>
+            <div class="stars">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+        </a>
+
+        <!-- 3. Llamar -->
+        <a id="btn-call" href="tel:+34937046078" class="btn btn-call">
+            <i class="fa-solid fa-phone"></i>
+            <span id="call-text"></span>
+        </a>
+
+        <!-- 4. Canal de WhatsApp -->
+        <a id="btn-wa" href="javascript:void(0)" onclick="notifySoon()" class="btn btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span id="wa-text"></span>
+            <span id="wa-badge" class="badge-soon"></span>
+        </a>
+    </div>
+
     <script>
+        let currentLang = 'es';
+
         function setLanguage(lang) {
-            document.getElementById('language-selection').style.display = 'none';
-            document.getElementById('content').style.display = 'block';
+            currentLang = lang;
+            const langView = document.getElementById('language-selection');
+            const contentView = document.getElementById('content');
+
+            langView.classList.add('fade-out');
+            
+            setTimeout(() => {
+                langView.style.display = 'none';
+                contentView.style.display = 'block';
+                
+                document.getElementById('menu-link').classList.add('animate-pop');
+                document.getElementById('btn-review').classList.add('animate-pop');
+                document.getElementById('btn-call').classList.add('animate-pop');
+                document.getElementById('btn-wa').classList.add('animate-pop');
+            }, 300);
 
             if (lang === 'es') {
                 document.getElementById('welcome-message').textContent = 'Bienvenid@ a Les Sinies';
-                document.getElementById('menu-text').textContent = 'Ver la carta';
+                document.getElementById('menu-text').textContent = 'Ver la Carta';
+                document.getElementById('review-text').textContent = 'Dejar una Reseña';
+                document.getElementById('call-text').textContent = 'Llamar al Local';
+                document.getElementById('wa-text').textContent = 'Canal de WhatsApp';
+                document.getElementById('wa-badge').textContent = 'Próximamente';
                 document.getElementById('menu-link').href = 'https://lessinies.tucartadigital.com/admin/assets/scripts/pdf/makePDF.php?tipo=seccion&id=toda&idioma=es';
-                document.getElementById('review-text').textContent = 'Dejar una reseña';
             } else if (lang === 'ca') {
                 document.getElementById('welcome-message').textContent = 'Benvingut/da a Les Sinies';
-                document.getElementById('menu-text').textContent = 'Veure la carta';
+                document.getElementById('menu-text').textContent = 'Veure la Carta';
+                document.getElementById('review-text').textContent = 'Deixar una Ressenya';
+                document.getElementById('call-text').textContent = 'Trucar al Local';
+                document.getElementById('wa-text').textContent = 'Canal de WhatsApp';
+                document.getElementById('wa-badge').textContent = 'Pròximament';
                 document.getElementById('menu-link').href = 'https://lessinies.tucartadigital.com/admin/assets/scripts/pdf/makePDF.php?tipo=seccion&id=toda&idioma=ca';
-                document.getElementById('review-text').textContent = 'Deixar una ressenya';
             }
         }
 
-        function openReview() {
-            window.open('https://www.google.com/maps/place/Granja+Cafeteria+Les+s%C3%ADnies/@41.4176063,2.0089322,593m/data=!3m1!1e3!4m8!3m7!1s0x12a49a99405c6b77:0x4dffe476a2ebf1de!8m2!3d41.4176023!4d2.0115071!9m1!1b1!16s%2Fg%2F11cns5g00m?entry=ttu&g_ep=EgoyMDI1MDMxOS4yIKXMDSoJLDEwMjExNjQwSAFQAw%3D%3D', '_blank');
+        function notifySoon() {
+            const msg = currentLang === 'es' ? '¡El canal de WhatsApp estará disponible próximamente!' : 'El canal de WhatsApp estarà disponible pròximament!';
+            alert(msg);
         }
     </script>
 
