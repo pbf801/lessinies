@@ -32,6 +32,8 @@
             margin-bottom: 25px;
             filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
             animation: float 6s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
         }
 
         @keyframes float {
@@ -49,6 +51,12 @@
             width: 100%;
             max-width: 500px;
             text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        #xmas-view {
+            overflow: hidden; /* Para contener la nieve dentro de la tarjeta */
         }
 
         h2 {
@@ -57,6 +65,8 @@
             color: #1a1a1a;
             margin-bottom: 30px;
             letter-spacing: -0.5px;
+            position: relative;
+            z-index: 2;
         }
 
         h2 span {
@@ -87,6 +97,7 @@
             gap: 12px;
             opacity: 0;
             transform: translateY(20px);
+            z-index: 2;
         }
 
         .btn i:not(.fa-star) {
@@ -137,21 +148,6 @@
             filter: drop-shadow(0 2px 4px rgba(251, 188, 5, 0.3));
         }
 
-        .btn-review::after {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 50%; height: 100%;
-            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
-            transform: skewX(-20deg);
-            animation: shimmer 4s infinite;
-        }
-        @keyframes shimmer {
-            0% { left: -100%; }
-            20% { left: 200%; }
-            100% { left: 200%; }
-        }
-
         /* 3. Botón Llamar */
         .btn-call {
             background: #2d3436;
@@ -159,22 +155,137 @@
         }
         .btn-call:hover { background: #1e2426; transform: translateY(-3px); }
 
-        /* 4. Botón WhatsApp (Próximamente) */
-        .btn-whatsapp {
-            background: #25D366;
+        /* ========================================================
+           NUEVO BOTÓN NAVIDAD SÚPER DINÁMICO
+           ======================================================== */
+        .btn-xmas {
             color: #ffffff;
-            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.25);
-            opacity: 0.88;
+            background: linear-gradient(45deg, #d63031, #e84118, #ff4757, #d63031);
+            background-size: 300% 300%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden; /* Para el destello de luz */
         }
-        .btn-whatsapp:hover { opacity: 1; transform: translateY(-3px); }
 
-        .badge-soon {
-            background: rgba(0, 0, 0, 0.25);
-            font-size: 0.65rem;
-            padding: 4px 8px;
-            border-radius: 20px;
-            text-transform: uppercase;
+        /* Clase combinada que lanza la entrada inicial y luego mantiene el movimiento infinito */
+        .animate-xmas {
+            animation: 
+                popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+                xmasGradient 4s ease infinite,
+                xmasPulse 2s infinite;
+        }
+
+        /* Movimiento del degradado de fondo */
+        @keyframes xmasGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Efecto latido (sombra expansiva roja) */
+        @keyframes xmasPulse {
+            0% { box-shadow: 0 0 0 0 rgba(214, 48, 49, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(214, 48, 49, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(214, 48, 49, 0); }
+        }
+
+        /* Destello de luz blanca (Shimmer premium) cruzando el botón */
+        .btn-xmas::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 50%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg);
+            animation: xmasShine 3.5s infinite;
+        }
+        @keyframes xmasShine {
+            0% { left: -100%; }
+            15% { left: 200%; }
+            100% { left: 200%; }
+        }
+
+        /* Animación del icono del trineo saltando */
+        .btn-xmas i { 
+            color: #f1c40f; 
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            animation: sleighJump 2.5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        @keyframes sleighJump {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            10% { transform: translateY(-4px) rotate(-15deg); }
+            20% { transform: translateY(0) rotate(10deg); }
+            30% { transform: translateY(-4px) rotate(-10deg); }
+            40% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* 5. Botón Volver (Pestaña Navidad) */
+        .btn-back {
+            background: #ffffff;
+            color: #2d3436;
+            border: 2px solid #eaeaea;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+        .btn-back:hover { border-color: #ccc; transform: translateY(-3px); }
+
+        /* ========================================================
+           DISEÑO DE LOS DÍAS DE NAVIDAD (Vista Interna)
+           ======================================================== */
+        .xmas-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+
+        .xmas-day {
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #ffdddd;
+            border-radius: 16px;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 10px rgba(214, 48, 49, 0.08);
+            transition: transform 0.2s ease;
+        }
+        .xmas-day:hover {
+            transform: scale(1.02);
+            border-color: #ffcccc;
+        }
+        .day-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .day-icon {
+            background: #fff0f0;
+            color: #d63031;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        .day-date {
+            color: #2d3436;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+        .day-status {
+            background: #d63031;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
             font-weight: 700;
+            text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
@@ -191,7 +302,7 @@
         .btn-lang:hover { border-color: #ccc; }
         .btn-lang span { font-size: 1.8rem; }
 
-        /* Animación en Cascada */
+        /* Animaciones PopIn generales */
         .animate-pop {
             animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
@@ -199,7 +310,13 @@
         #menu-link { animation-delay: 0.1s; }
         #btn-review { animation-delay: 0.2s; }
         #btn-call { animation-delay: 0.3s; }
-        #btn-wa { animation-delay: 0.4s; }
+        
+        /* Retardos para que los días entren en cascada */
+        .xmas-day:nth-child(1) { animation-delay: 0.1s; }
+        .xmas-day:nth-child(2) { animation-delay: 0.2s; }
+        .xmas-day:nth-child(3) { animation-delay: 0.3s; }
+        .xmas-day:nth-child(4) { animation-delay: 0.4s; }
+        #btn-back { animation-delay: 0.5s; }
 
         @keyframes popIn {
             0% { opacity: 0; transform: translateY(30px) scale(0.95); }
@@ -212,13 +329,44 @@
         @keyframes fadeOut {
             to { opacity: 0; transform: scale(0.95); visibility: hidden; }
         }
+
+        /* Nieve Exclusiva para la Vista de Navidad */
+        #snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .snowflake {
+            color: #d63031; /* Un rojo suavecito queda genial con el fondo blanco/gris */
+            text-shadow: 0 0 5px rgba(214, 48, 49, 0.2);
+            position: absolute;
+            top: -20px;
+            user-select: none;
+            cursor: default;
+            animation-name: snowflakes-fall, snowflakes-shake;
+            animation-timing-function: linear, ease-in-out;
+            animation-iteration-count: infinite, infinite;
+            animation-play-state: running, running;
+        }
+        @keyframes snowflakes-fall { 
+            0% { top: -20px; } 
+            100% { top: 100%; } 
+        }
+        @keyframes snowflakes-shake { 
+            0%, 100% { transform: translateX(0); } 
+            50% { transform: translateX(15px); } 
+        }
     </style>
 </head>
 <body>
 
-    <img id="logo" src="https://lessinies.tucartadigital.com/assets/restaurantes/lessinies/logo.png?v=2026-01-30.1.1.387" alt="Les Sinies Logo">
+    <img id="logo" src="https://i.ibb.co/Vc7rRzNL/image.png" alt="Les Sinies Logo">
 
-    <!-- Vista: Selección de Idioma -->
+    <!-- Vista 1: Selección de Idioma -->
     <div id="language-selection" class="card">
         <h2>Selecciona tu idioma <span>Selecciona el teu idioma</span></h2>
         
@@ -230,17 +378,15 @@
         </button>
     </div>
 
-    <!-- Vista: Contenido Principal -->
+    <!-- Vista 2: Contenido Principal -->
     <div id="content" class="card" style="display:none;">
         <h2 id="welcome-message"></h2>
         
-        <!-- 1. Carta -->
         <a id="menu-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-carta">
             <i class="fa-solid fa-book-open"></i>
             <span id="menu-text"></span>
         </a>
         
-        <!-- 2. Review (Enlace directo nativo para evitar bloqueo de Google) -->
         <a id="btn-review" href="https://maps.app.goo.gl/A6wr6CtLNyZtbNif8" target="_blank" rel="noopener noreferrer" class="btn btn-review">
             <div class="review-top">
                 <i class="fa-brands fa-google"></i>
@@ -255,18 +401,60 @@
             </div>
         </a>
 
-        <!-- 3. Llamar -->
         <a id="btn-call" href="tel:+34937046078" class="btn btn-call">
             <i class="fa-solid fa-phone"></i>
             <span id="call-text"></span>
         </a>
 
-        <!-- 4. Canal de WhatsApp -->
-        <a id="btn-wa" href="javascript:void(0)" onclick="notifySoon()" class="btn btn-whatsapp">
-            <i class="fa-brands fa-whatsapp"></i>
-            <span id="wa-text"></span>
-            <span id="wa-badge" class="badge-soon"></span>
-        </a>
+        <!-- Botón Especial de Navidad -->
+        <button id="btn-xmas" onclick="showXmasView()" class="btn btn-xmas">
+            <i class="fa-solid fa-sleigh"></i>
+            <span id="xmas-btn-text"></span>
+        </button>
+    </div>
+
+    <!-- Vista 3: Especial Navidad -->
+    <div id="xmas-view" class="card" style="display:none;">
+        <!-- Contenedor para la nieve (solo activa aquí) -->
+        <div id="snow-container"></div>
+        
+        <h2><i class="fa-solid fa-holly-berry" style="color: #d63031;"></i> <span id="xmas-title-text" style="display:inline; font-size:1.4rem; font-weight:800; color:#1a1a1a;"></span></h2>
+        
+        <div class="xmas-grid">
+            <div class="xmas-day animate-pop">
+                <div class="day-left">
+                    <div class="day-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                    <div class="day-date" id="date-25"></div>
+                </div>
+                <div class="day-status" id="status-25"></div>
+            </div>
+            <div class="xmas-day animate-pop">
+                <div class="day-left">
+                    <div class="day-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                    <div class="day-date" id="date-26"></div>
+                </div>
+                <div class="day-status" id="status-26"></div>
+            </div>
+            <div class="xmas-day animate-pop">
+                <div class="day-left">
+                    <div class="day-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                    <div class="day-date" id="date-1"></div>
+                </div>
+                <div class="day-status" id="status-1"></div>
+            </div>
+            <div class="xmas-day animate-pop">
+                <div class="day-left">
+                    <div class="day-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+                    <div class="day-date" id="date-6"></div>
+                </div>
+                <div class="day-status" id="status-6"></div>
+            </div>
+        </div>
+
+        <button id="btn-back" onclick="hideXmasView()" class="btn btn-back animate-pop">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span id="back-text"></span>
+        </button>
     </div>
 
     <script>
@@ -283,10 +471,12 @@
                 langView.style.display = 'none';
                 contentView.style.display = 'block';
                 
+                // Activar animaciones de entrada en el menú principal
                 document.getElementById('menu-link').classList.add('animate-pop');
                 document.getElementById('btn-review').classList.add('animate-pop');
                 document.getElementById('btn-call').classList.add('animate-pop');
-                document.getElementById('btn-wa').classList.add('animate-pop');
+                // Al botón de navidad le ponemos su animación especial infinita
+                document.getElementById('btn-xmas').classList.add('animate-xmas');
             }, 300);
 
             if (lang === 'es') {
@@ -294,24 +484,105 @@
                 document.getElementById('menu-text').textContent = 'Ver la Carta';
                 document.getElementById('review-text').textContent = 'Dejar una Reseña';
                 document.getElementById('call-text').textContent = 'Llamar al Local';
-                document.getElementById('wa-text').textContent = 'Canal de WhatsApp';
-                document.getElementById('wa-badge').textContent = 'Próximamente';
                 document.getElementById('menu-link').href = 'https://lessinies.tucartadigital.com/admin/assets/scripts/pdf/makePDF.php?tipo=seccion&id=toda&idioma=es';
+                
+                document.getElementById('xmas-btn-text').textContent = 'Horario Navidad';
+                document.getElementById('xmas-title-text').textContent = 'Cerrado por Fiestas';
+                document.getElementById('date-25').textContent = '25 de Diciembre';
+                document.getElementById('date-26').textContent = '26 de Diciembre';
+                document.getElementById('date-1').textContent = '1 de Enero';
+                document.getElementById('date-6').textContent = '6 de Enero';
+                document.getElementById('status-25').textContent = 'Cerrado';
+                document.getElementById('status-26').textContent = 'Cerrado';
+                document.getElementById('status-1').textContent = 'Cerrado';
+                document.getElementById('status-6').textContent = 'Cerrado';
+                document.getElementById('back-text').textContent = 'Volver Atrás';
+
             } else if (lang === 'ca') {
                 document.getElementById('welcome-message').textContent = 'Benvingut/da a Les Sinies';
                 document.getElementById('menu-text').textContent = 'Veure la Carta';
                 document.getElementById('review-text').textContent = 'Deixar una Ressenya';
                 document.getElementById('call-text').textContent = 'Trucar al Local';
-                document.getElementById('wa-text').textContent = 'Canal de WhatsApp';
-                document.getElementById('wa-badge').textContent = 'Pròximament';
                 document.getElementById('menu-link').href = 'https://lessinies.tucartadigital.com/admin/assets/scripts/pdf/makePDF.php?tipo=seccion&id=toda&idioma=ca';
+
+                document.getElementById('xmas-btn-text').textContent = 'Horari Nadal';
+                document.getElementById('xmas-title-text').textContent = 'Tancat per Festes';
+                document.getElementById('date-25').textContent = '25 de Desembre';
+                document.getElementById('date-26').textContent = '26 de Desembre';
+                document.getElementById('date-1').textContent = '1 de Gener';
+                document.getElementById('date-6').textContent = '6 de Gener';
+                document.getElementById('status-25').textContent = 'Tancat';
+                document.getElementById('status-26').textContent = 'Tancat';
+                document.getElementById('status-1').textContent = 'Tancat';
+                document.getElementById('status-6').textContent = 'Tancat';
+                document.getElementById('back-text').textContent = 'Tornar Enrere';
             }
         }
 
-        function notifySoon() {
-            const msg = currentLang === 'es' ? '¡El canal de WhatsApp estará disponible próximamente!' : 'El canal de WhatsApp estarà disponible pròximament!';
-            alert(msg);
+        // Mostrar Pestaña de Navidad
+        function showXmasView() {
+            const contentView = document.getElementById('content');
+            const xmasView = document.getElementById('xmas-view');
+
+            contentView.classList.add('fade-out');
+            
+            setTimeout(() => {
+                contentView.style.display = 'none';
+                contentView.classList.remove('fade-out');
+                xmasView.style.display = 'block';
+                
+                // Reiniciar animaciones de los días de navidad
+                const elements = document.querySelectorAll('.xmas-day, #btn-back');
+                elements.forEach(el => {
+                    el.classList.remove('animate-pop');
+                    void el.offsetWidth;
+                    el.classList.add('animate-pop');
+                });
+            }, 300);
         }
+
+        // Volver al Menú Principal
+        function hideXmasView() {
+            const contentView = document.getElementById('content');
+            const xmasView = document.getElementById('xmas-view');
+
+            xmasView.classList.add('fade-out');
+            
+            setTimeout(() => {
+                xmasView.style.display = 'none';
+                xmasView.classList.remove('fade-out');
+                contentView.style.display = 'block';
+                
+                // Reiniciar animaciones de entrada del menú principal
+                const popBtns = document.querySelectorAll('#menu-link, #btn-review, #btn-call');
+                popBtns.forEach(el => {
+                    el.classList.remove('animate-pop');
+                    void el.offsetWidth; 
+                    el.classList.add('animate-pop');
+                });
+                
+                const xmasBtn = document.getElementById('btn-xmas');
+                xmasBtn.classList.remove('animate-xmas');
+                void xmasBtn.offsetWidth;
+                xmasBtn.classList.add('animate-xmas');
+            }, 300);
+        }
+
+        // Función de nieve exclusiva para la ventana de Navidad
+        (function createLocalSnow() {
+            const container = document.getElementById('snow-container');
+            for(let i = 0; i < 20; i++) {
+                let flake = document.createElement('div');
+                flake.innerHTML = '❄';
+                flake.className = 'snowflake';
+                flake.style.left = Math.random() * 100 + '%';
+                flake.style.animationDelay = (Math.random() * 5) + 's, ' + (Math.random() * 5) + 's';
+                flake.style.animationDuration = (Math.random() * 3 + 4) + 's, ' + (Math.random() * 2 + 1) + 's';
+                flake.style.opacity = Math.random() * 0.3 + 0.1; 
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                container.appendChild(flake);
+            }
+        })();
     </script>
 
 </body>
